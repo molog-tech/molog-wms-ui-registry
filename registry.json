@@ -1,0 +1,645 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "molog-ui",
+  "homepage": "https://mologtech.com",
+  "items": [
+    {
+      "name": "molog-theme",
+      "type": "registry:theme",
+      "title": "Molog UI Theme",
+      "description": "Enterprise WMS color theme — brand primary #002561",
+      "cssVars": {
+        "light": {
+          "--background": "#ffffff",
+          "--foreground": "#0a0a0a",
+          "--card": "#ffffff",
+          "--card-foreground": "#0a0a0a",
+          "--popover": "#ffffff",
+          "--popover-foreground": "#0a0a0a",
+          "--primary": "#002561",
+          "--primary-foreground": "#ffffff",
+          "--secondary": "#E5E8E8",
+          "--secondary-foreground": "#171717",
+          "--muted": "#f5f5f5",
+          "--muted-foreground": "#737373",
+          "--accent": "#f5f5f5",
+          "--accent-foreground": "#171717",
+          "--destructive": "#dc2626",
+          "--destructive-foreground": "#ffffff",
+          "--border": "#e5e5e5",
+          "--input": "#e5e5e5",
+          "--ring": "#2563eb",
+          "--radius": "0.5rem",
+          "--color-approve": "#2FB56A",
+          "--color-approve-foreground": "#ffffff",
+          "--color-reject": "#dc2626",
+          "--color-reject-foreground": "#ffffff"
+        },
+        "dark": {
+          "--background": "#0f172a",
+          "--foreground": "#f8fafc",
+          "--card": "#1e293b",
+          "--card-foreground": "#f8fafc",
+          "--popover": "#1e293b",
+          "--popover-foreground": "#f8fafc",
+          "--primary": "#3b82f6",
+          "--primary-foreground": "#ffffff",
+          "--secondary": "#1e293b",
+          "--secondary-foreground": "#cbd5e1",
+          "--muted": "#1e293b",
+          "--muted-foreground": "#94a3b8",
+          "--accent": "#1e293b",
+          "--accent-foreground": "#f8fafc",
+          "--destructive": "#ef4444",
+          "--destructive-foreground": "#ffffff",
+          "--border": "#334155",
+          "--input": "#334155",
+          "--ring": "#3b82f6",
+          "--radius": "0.5rem",
+          "--color-approve": "#22c55e",
+          "--color-approve-foreground": "#ffffff",
+          "--color-reject": "#ef4444",
+          "--color-reject-foreground": "#ffffff"
+        }
+      }
+    },
+    {
+      "name": "molog-alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "กล่องข้อความแจ้งสถานะ/ผลลัพธ์ รองรับ variant: info, success, warning, destructive",
+      "dependencies": ["class-variance-authority", "lucide-react"],
+      "files": [
+        {
+          "path": "src/components/alert.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/alert.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "description": "Dialog ยืนยันการกระทำสำคัญ รองรับ variant: destructive, warning, info, success",
+      "dependencies": [
+        "@radix-ui/react-alert-dialog",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/alert-dialog.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/alert-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "รูปผู้ใช้/ตัวย่อ fallback รองรับ MologAvatarGroup และ MologAvatarDropdown",
+      "dependencies": [
+        "@radix-ui/react-avatar",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": ["molog-dropdown-menu"],
+      "files": [
+        {
+          "path": "src/components/avatar.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "ป้ายสถานะหรือ label สั้น รองรับหลาย variant และ tooltip",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["molog-tooltip"],
+      "files": [
+        {
+          "path": "src/components/badge.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/badge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "แสดง navigation path พร้อม collapse เมื่อรายการมาก",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["molog-popover"],
+      "files": [
+        {
+          "path": "src/components/breadcrumb.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/breadcrumb.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-browse-attach",
+      "type": "registry:ui",
+      "title": "Browse & Attach",
+      "description": "อัปโหลดไฟล์แบบ button หรือ dropzone พร้อมแสดง progress และสถานะไฟล์",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["molog-progress"],
+      "files": [
+        {
+          "path": "src/components/browse-attach.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/browse-attach.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "ปุ่ม action หลัก รองรับ variant: primary, secondary, ghost, danger, approve, reject และ loading state",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/button.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "จัดกลุ่มปุ่มหลายตัวให้อยู่ชุดเดียวกันในแนวนอน",
+      "files": [
+        {
+          "path": "src/components/button-group.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/button-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "กล่อง section/surface พร้อม header/content/footer รองรับ MologAccordionCard และ MologAccordionCardGroup",
+      "dependencies": ["lucide-react"],
+      "files": [
+        {
+          "path": "src/components/card.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Input แบบเลือกค่าเดียว true/false รองรับ indeterminate state",
+      "dependencies": ["@radix-ui/react-checkbox", "lucide-react"],
+      "files": [
+        {
+          "path": "src/components/checkbox.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/checkbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "เปิด/ปิดเนื้อหาภายใน block",
+      "dependencies": ["@radix-ui/react-collapsible"],
+      "files": [
+        {
+          "path": "src/components/collapsible.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/collapsible.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-color-picker",
+      "type": "registry:ui",
+      "title": "Color Picker",
+      "description": "เลือกสีแบบ HEX/HSL/RGB พร้อม preset palette และ eyedropper",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["molog-popover"],
+      "files": [
+        {
+          "path": "src/components/color-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/color-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Searchable select รองรับ single และ multiple selection พร้อม async loading",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["molog-popover", "molog-skeleton"],
+      "files": [
+        {
+          "path": "src/components/combobox.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/combobox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-data-table",
+      "type": "registry:ui",
+      "title": "Data Table",
+      "description": "ตารางข้อมูลแบบ preset รองรับ sort, filter, selection, pagination, nested table, row span, column resize, column reorder, row reorder",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "molog-badge",
+        "molog-button",
+        "molog-checkbox",
+        "molog-empty",
+        "molog-input",
+        "molog-pagination",
+        "molog-popover",
+        "molog-skeleton"
+      ],
+      "files": [
+        {
+          "path": "src/components/data-table.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/data-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "description": "เลือกวันที่แบบ single และ range พร้อม time picker",
+      "dependencies": ["react-day-picker", "lucide-react"],
+      "registryDependencies": ["molog-popover"],
+      "files": [
+        {
+          "path": "src/components/date-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/date-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Modal dialog ทั่วไป รองรับ size variant และ scroll behavior",
+      "dependencies": [
+        "@radix-ui/react-dialog",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/dialog.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "เมนู action หรือเมนูย่อย รองรับ sub-menu, checkbox item, radio item",
+      "dependencies": ["@radix-ui/react-dropdown-menu", "lucide-react"],
+      "files": [
+        {
+          "path": "src/components/dropdown-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/dropdown-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "Empty state เมื่อไม่มีข้อมูล รองรับ variant: no-data, no-result, no-permission, error",
+      "dependencies": ["lucide-react"],
+      "files": [
+        {
+          "path": "src/components/empty.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/empty.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Wrapper ของฟอร์ม field พร้อม label/error/hint slot",
+      "files": [
+        {
+          "path": "src/components/field.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Text input พื้นฐาน รองรับ type: text, password, search, number, tel, email พร้อม validation",
+      "dependencies": ["lucide-react"],
+      "files": [
+        {
+          "path": "src/components/input.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "Input ที่มี prefix/suffix addon",
+      "files": [
+        {
+          "path": "src/components/input-group.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/input-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Form label รองรับ required indicator และ variant",
+      "dependencies": ["class-variance-authority"],
+      "files": [
+        {
+          "path": "src/components/label.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/label.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "Top navigation/menu หลายระดับ",
+      "dependencies": ["@radix-ui/react-navigation-menu", "lucide-react"],
+      "files": [
+        {
+          "path": "src/components/navigation-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/navigation-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "ตัวควบคุมหน้าและ page size",
+      "dependencies": ["lucide-react"],
+      "files": [
+        {
+          "path": "src/components/pagination.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/pagination.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Floating panel anchored กับ trigger",
+      "dependencies": ["@radix-ui/react-popover"],
+      "files": [
+        {
+          "path": "src/components/popover.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Progress bar รองรับ variant และ size",
+      "dependencies": ["@radix-ui/react-progress", "class-variance-authority"],
+      "files": [
+        {
+          "path": "src/components/progress.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "ชุด radio options สำหรับเลือกค่าเดียวจากหลายตัวเลือก",
+      "dependencies": ["@radix-ui/react-radio-group", "lucide-react"],
+      "files": [
+        {
+          "path": "src/components/radio-group.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/radio-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "พื้นที่เลื่อนแบบ custom scrollbar",
+      "dependencies": ["@radix-ui/react-scroll-area"],
+      "files": [
+        {
+          "path": "src/components/scroll-area.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/scroll-area.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "เส้นคั่นแนวนอน/แนวตั้ง",
+      "dependencies": ["@radix-ui/react-separator"],
+      "files": [
+        {
+          "path": "src/components/separator.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/separator.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Side panel/drawer รองรับ side: top, right, bottom, left",
+      "dependencies": [
+        "@radix-ui/react-dialog",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/sheet.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "App sidebar พร้อม provider/hook รองรับ collapse, nested items, badge",
+      "dependencies": ["@radix-ui/react-tooltip", "lucide-react"],
+      "files": [
+        {
+          "path": "src/components/sidebar.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Loading placeholder สำหรับ content ที่กำลังโหลด",
+      "files": [
+        {
+          "path": "src/components/skeleton.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/skeleton.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-sonner",
+      "type": "registry:ui",
+      "title": "Sonner (Toast)",
+      "description": "Toast/Toaster wrapper รองรับ type: success, error, warning, info",
+      "dependencies": ["sonner"],
+      "files": [
+        {
+          "path": "src/components/sonner.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/sonner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Loading indicator แบบหมุน รองรับ size และ variant",
+      "dependencies": ["class-variance-authority"],
+      "files": [
+        {
+          "path": "src/components/spinner.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/spinner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Toggle switch สำหรับ boolean state",
+      "dependencies": ["@radix-ui/react-switch"],
+      "files": [
+        {
+          "path": "src/components/switch.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/switch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Tabbed navigation/content รองรับ variant: default, pills",
+      "dependencies": ["@radix-ui/react-tabs", "class-variance-authority"],
+      "files": [
+        {
+          "path": "src/components/tabs.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Multi-line text input พร้อม auto-resize และ validation",
+      "files": [
+        {
+          "path": "src/components/textarea.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/textarea.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Hover/focus tooltip",
+      "dependencies": ["@radix-ui/react-tooltip"],
+      "files": [
+        {
+          "path": "src/components/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/tooltip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "molog-typography",
+      "type": "registry:ui",
+      "title": "Typography",
+      "description": "Text primitives ตาม variant: h1–h4, body, small, muted, code",
+      "dependencies": ["class-variance-authority"],
+      "files": [
+        {
+          "path": "src/components/typography.tsx",
+          "type": "registry:ui",
+          "target": "components/molog-ui/typography.tsx"
+        }
+      ]
+    }
+  ]
+}
